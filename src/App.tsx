@@ -301,7 +301,6 @@ function ProjectPage({ project, onOpenGallery }: { project: Project; onOpenGalle
                 <p className="editorial-lead">{project.shortDescription}</p>
                 <div className="editorial-stats">
                   <Stat label="Arquitectura" value={project.architect} />
-                  <Stat label="Certificación" value={project.certification} />
                   <Stat label="Distrito" value={project.district} />
                   <Stat label="Áreas" value={project.areaRange} />
                 </div>
@@ -546,17 +545,20 @@ function DepartmentsPage({ project, selectedTypologyId, setSelectedTypologyId, o
   const [openTypologyId, setOpenTypologyId] = useState("");
   const [generalPlanId, setGeneralPlanId] = useState("");
   const typicalPlan = project.generalPlans?.find(plan => plan.id === project.floorPlan.id) ?? {
+    id: project.floorPlan.id,
     title: project.floorPlan.title,
     planSrc: project.floorPlan.imageSrc
   };
-  const generalPlan = generalPlanId === project.floorPlan.id
-    ? typicalPlan
-    : project.generalPlans?.find(plan => plan.id === generalPlanId);
+  const generalPlans = project.generalPlans?.some(plan => plan.id === typicalPlan.id)
+    ? project.generalPlans
+    : [typicalPlan, ...(project.generalPlans ?? [])];
+  const generalPlanIndex = generalPlans.findIndex(plan => plan.id === generalPlanId);
+  const generalPlan = generalPlans[generalPlanIndex];
   const hasFloorZones = project.floorPlan.hotspots.some(zone =>
     project.typologies.some(typology => typology.id === zone.typologyId)
   );
   const typologies = project.typologies.filter((item) => item.active);
-  const filtered = typologies.filter((item) => (format === "Todos" || item.format === format) && (area === "Todas" || (area === "<100" ? item.areaM2 < 100 : area === "100-150" ? item.areaM2 >= 100 && item.areaM2 <= 150 : item.areaM2 > 150)));
+  const filtered = typologies.filter((item) => (format === "Todos" || item.format === format) && (area === "Todas" || (area === "<85" ? item.areaM2 < 85 : area === "85-112" ? item.areaM2 >= 85 && item.areaM2 < 112 : area === "112-135" ? item.areaM2 >= 112 && item.areaM2 <= 135 : item.areaM2 > 135)));
   const openIndex = filtered.findIndex((item) => item.id === openTypologyId);
   const openTypology = filtered[openIndex];
   return (
@@ -568,9 +570,9 @@ function DepartmentsPage({ project, selectedTypologyId, setSelectedTypologyId, o
             {value === "Todos" ? "Todos" : value === "Flat" ? "Flats" : "Dúplex"}
           </button>
         ))}
-        {["Todas", "<100", "100-150", "150+"].map((value) => (
+        {["Todas", "<85", "85-112", "112-135", "135+"].map((value) => (
           <button key={value} className={`pill ${area === value ? "pill-active" : ""}`} onClick={() => setArea(value)} type="button" aria-pressed={area === value}>
-            {value === "Todas" ? "Todas las áreas" : value === "<100" ? "Menos de 100 m²" : value === "100-150" ? "100 a 150 m²" : "Más de 150 m²"}
+            {value === "Todas" ? "Todas las áreas" : value === "<85" ? "Menos de 85 m²" : value === "85-112" ? "85 a 112 m²" : value === "112-135" ? "112 a 135 m²" : "Más de 135 m²"}
           </button>
         ))}
         <button className="primary-touch ml-auto" onClick={() => setGeneralPlanId(project.floorPlan.id)} type="button">
@@ -633,6 +635,10 @@ function DepartmentsPage({ project, selectedTypologyId, setSelectedTypologyId, o
           src={generalPlan.planSrc}
           title={generalPlan.title}
           onClose={() => setGeneralPlanId("")}
+          onMove={generalPlans.length > 1 ? (direction) => {
+            const next = generalPlans[(generalPlanIndex + direction + generalPlans.length) % generalPlans.length];
+            setGeneralPlanId(next.id);
+          } : undefined}
           toolbarActions={generalPlanId === project.floorPlan.id && hasFloorZones ? (
             <button className="secondary-touch" type="button" onClick={() => onNavigate("floor")}>Ver zonas</button>
           ) : undefined}
@@ -1229,6 +1235,21 @@ function AdminEditorialContent({ project, updateProject, sectionIds }: { section
         <label className="md:col-span-2">Áreas comunes<textarea className="field min-h-28" value={project.sharedAreas.join("\n")} onChange={(event) => updateList("sharedAreas", event.target.value)} /></label>
         <label className="md:col-span-2">Atributos sostenibles<textarea className="field min-h-24" value={project.leedAttributes.join("\n")} onChange={(event) => updateList("leedAttributes", event.target.value)} /></label>
       </div>
+      {sectionIds.includes("amenities") && (
+        <label className="block">
+          Nombres de áreas comunes (uno por línea)
+          <textarea
+            className="field min-h-40"
+            value={project.sharedAreas.join("\n")}
+            onChange={event => {
+              const names = event.target.value.split("\n");
+              void updateProject(current => ({ ...current, sharedAreas: names }));
+            }}
+            onBlur={event => updateList("sharedAreas", event.target.value)}
+          />
+          <span className="text-sm text-ink/70">Estos nombres aparecen debajo de la descripción de Áreas comunes. Puedes agregar, quitar o reordenar las líneas.</span>
+        </label>
+      )}
       {sectionIds.includes("project") && <label className="block">Características y atributos<textarea className="field" value={project.leedAttributes.join("\n")} onChange={event => updateList("leedAttributes", event.target.value)} /></label>}
       <div className="mt-6 border-t border-ink/10 pt-5">
         <h3 className="mb-3 font-display text-2xl">Capítulos de la experiencia</h3>
