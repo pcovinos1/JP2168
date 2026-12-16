@@ -1,0 +1,19 @@
+Javier Prado Oeste 2168 · Cartografía de San Isidro y alrededores
+
+© OpenStreetMap contributors
+https://www.openstreetmap.org/copyright
+
+La base de datos vectorial derivada se ofrece bajo la Open Database License 1.0 (ODbL).
+https://opendatacommons.org/licenses/odbl/1-0/
+
+Origen del extracto de Lima
+https://download.bbbike.org/osm/bbbike/Lima/
+
+Formato JSON de la descarga de datos disponible en el pie del mapa
+Cada registro contiene clase, rótulo y un arreglo de pares de coordenadas.
+La longitud en grados se obtiene sumando a −77 el primer número dividido por 100000.
+La latitud en grados se obtiene sumando a −12 el segundo número dividido por 100000.
+Se filtraron las vías y áreas de interés cartográfico, con precisión de 0,00001 grados.
+
+Leaflet 1.9.4 · BSD 2-Clause
+Ver leaflet.txt en esta carpeta.

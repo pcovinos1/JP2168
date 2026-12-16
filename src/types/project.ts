@@ -88,11 +88,24 @@ export interface Typology {
   notes?: string;
 }
 
-export interface PointOfInterest {
+export interface Position { lat: number; lng: number }
+export interface MapView extends Position { zoom: number }
+export interface Site extends Position { verified: boolean; source: string }
+export interface PointOfInterest extends Partial<Site> {
+  district?: string;
+  address?: string;
+  photo?: string;
+  icon?: string;
+  featured?: boolean;
+  number?: string;
+  distance?: string;
+  walk?: string;
+  drive?: string;
+  travelSource?: string;
   description?: string;
   id: string;
   name: string;
-  category: "Gastronomía" | "Parques" | "Educación" | "Tiendas" | "Entretenimiento" | "Bancos" | "Salud" | "Gimnasios";
+  category: string;
   x: number;
   y: number;
   visible: boolean;
@@ -148,6 +161,8 @@ export interface GeneralPlan {
 }
 
 export interface Project {
+  site?: Site;
+  mapView?: MapView;
   localEditedAt?: string;
   publishedContentRevision?: string;
   home?: { mediaSrc?: string; mediaType?: "image" | "video"; primaryButton?: string; secondaryButton?: string };

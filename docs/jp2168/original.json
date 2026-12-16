@@ -1,0 +1,416 @@
+{
+  "revision": "5458e3a2fc2273680570140bd994e5c7ea7babd0",
+  "address": "Javier Prado Oeste 2168",
+  "district": "San Isidro",
+  "logo": "content/restored-media/ad25d964cdebf15ed610.png",
+  "project": {
+    "x": 55.9,
+    "y": 53.5,
+    "label": "2168"
+  },
+  "references": [
+    "Eduardo Avaro (rótulo original)",
+    "Faustino Sánchez Carrión",
+    "Bilbao",
+    "Javier Prado Oeste",
+    "Elespuru",
+    "Gral. Felipe Salaverry"
+  ],
+  "style": "Círculos numerados morados, proyecto diferenciado. Sin subcategorías, logos, fotos, direcciones ni recorridos por POI. Sin paraderos rotulados.",
+  "galleries": [
+    {
+      "id": "fachada",
+      "title": "Fachada",
+      "category": "fachada",
+      "images": [
+        {
+          "id": "fachada-jp2168-lateral",
+          "title": "Fachada lateral",
+          "src": "content/restored-media/d151591bf0dcd1fd496f.jpg",
+          "category": "fachada"
+        },
+        {
+          "id": "fachada-jp2168-frontal",
+          "title": "Fachada frontal",
+          "src": "content/restored-media/eb88a1b2e8435b6ead29.jpg",
+          "category": "fachada"
+        },
+        {
+          "id": "ff2284ce-8f74-46e3-a194-3b8c50de9acd",
+          "title": "Entrada",
+          "src": "content/restored-media/cd8e55ef7780493f5e6f.jpg",
+          "category": "fachada",
+          "updatedAt": "2026-11-12T02:31:09.680Z"
+        }
+      ]
+    },
+    {
+      "id": "entorno",
+      "title": "Descubre San Isidro",
+      "category": "barrio",
+      "images": [
+        {
+          "id": "jp-dining",
+          "title": "Gastronomía",
+          "description": "",
+          "src": "/JP2168/content/location/gastronomia.webp",
+          "category": "barrio"
+        },
+        {
+          "id": "jp-culture",
+          "title": "Naturaleza",
+          "description": "",
+          "src": "content/restored-media/a085b255cc6820f70c2f.jpg",
+          "category": "barrio",
+          "updatedAt": "2026-11-12T04:05:30.239Z"
+        },
+        {
+          "id": "jp-architecture",
+          "title": "Arquitectura",
+          "description": "",
+          "src": "content/restored-media/570458a3c352890940b6.png",
+          "category": "barrio",
+          "updatedAt": "2026-11-12T02:28:29.180Z"
+        },
+        {
+          "id": "jp-outdoors",
+          "title": "Vida urbana",
+          "description": "",
+          "src": "content/restored-media/f925654a710cc401bdef.jpg",
+          "category": "barrio",
+          "updatedAt": "2026-11-12T04:05:24.068Z"
+        }
+      ]
+    },
+    {
+      "id": "barrio",
+      "title": "Mapa de San Isidro",
+      "category": "barrio",
+      "images": [
+        {
+          "id": "jp-neighborhood-map",
+          "title": "Mapa de San Isidro",
+          "src": "/JP2168/content/location/mapa.webp",
+          "category": "barrio"
+        }
+      ]
+    }
+  ],
+  "points": [
+    {
+      "id": "jp-poi-1",
+      "name": "ISIL San Isidro",
+      "category": "Educación",
+      "x": 56.3,
+      "y": 43.4,
+      "visible": true,
+      "order": 1
+    },
+    {
+      "id": "jp-poi-2",
+      "name": "Universidad Señor de Sipán",
+      "category": "Educación",
+      "x": 60.47,
+      "y": 30.29,
+      "visible": true,
+      "order": 2
+    },
+    {
+      "id": "jp-poi-3",
+      "name": "Universidad Cayetano Heredia",
+      "category": "Educación",
+      "x": 64.82,
+      "y": 21.7,
+      "visible": true,
+      "order": 3
+    },
+    {
+      "id": "jp-poi-4",
+      "name": "Escuela de Postgrado UTP",
+      "category": "Educación",
+      "x": 66.82,
+      "y": 17.62,
+      "visible": true,
+      "order": 4
+    },
+    {
+      "id": "jp-poi-5",
+      "name": "Toulouse Lautrec",
+      "category": "Educación",
+      "x": 3.88,
+      "y": 47.25,
+      "visible": true,
+      "order": 5
+    },
+    {
+      "id": "jp-poi-6",
+      "name": "Scotiabank",
+      "category": "Bancos",
+      "x": 56.24,
+      "y": 23.79,
+      "visible": true,
+      "order": 6
+    },
+    {
+      "id": "jp-poi-7",
+      "name": "Interbank",
+      "category": "Bancos",
+      "x": 58.71,
+      "y": 19.27,
+      "visible": true,
+      "order": 7
+    },
+    {
+      "id": "jp-poi-8",
+      "name": "BCP",
+      "category": "Bancos",
+      "x": 61.18,
+      "y": 14.65,
+      "visible": true,
+      "order": 8
+    },
+    {
+      "id": "jp-poi-9",
+      "name": "BBVA",
+      "category": "Bancos",
+      "x": 63.88,
+      "y": 10.24,
+      "visible": true,
+      "order": 9
+    },
+    {
+      "id": "jp-poi-10",
+      "name": "Banco de la Nación",
+      "category": "Bancos",
+      "x": 36.35,
+      "y": 3.41,
+      "visible": true,
+      "order": 10
+    },
+    {
+      "id": "jp-poi-11",
+      "name": "Parque Alfonso Ugarte",
+      "category": "Parques",
+      "x": 91.29,
+      "y": 58.04,
+      "visible": true,
+      "order": 11
+    },
+    {
+      "id": "jp-poi-12",
+      "name": "Parque Residencial San Felipe",
+      "category": "Parques",
+      "x": 21.29,
+      "y": 10.57,
+      "visible": true,
+      "order": 12
+    },
+    {
+      "id": "jp-poi-13",
+      "name": "Parque José de Acosta",
+      "category": "Parques",
+      "x": 8,
+      "y": 87.89,
+      "visible": true,
+      "order": 13
+    },
+    {
+      "id": "jp-poi-14",
+      "name": "Clínica Sanna El Golf",
+      "category": "Salud",
+      "x": 67.06,
+      "y": 85.35,
+      "visible": true,
+      "order": 14
+    },
+    {
+      "id": "jp-poi-15",
+      "name": "Fiorini",
+      "category": "Gastronomía",
+      "x": 50.94,
+      "y": 64.21,
+      "visible": true,
+      "order": 15
+    },
+    {
+      "id": "jp-poi-16",
+      "name": "La P’tite France",
+      "category": "Gastronomía",
+      "x": 58.24,
+      "y": 63.44,
+      "visible": true,
+      "order": 16
+    },
+    {
+      "id": "jp-poi-17",
+      "name": "Modonese Gourmet",
+      "category": "Gastronomía",
+      "x": 66.24,
+      "y": 64.98,
+      "visible": true,
+      "order": 17
+    },
+    {
+      "id": "jp-poi-18",
+      "name": "Sofá Café",
+      "category": "Gastronomía",
+      "x": 15.88,
+      "y": 43.28,
+      "visible": true,
+      "order": 18
+    },
+    {
+      "id": "jp-poi-19",
+      "name": "Vista Corona Lima",
+      "category": "Gastronomía",
+      "x": 14.35,
+      "y": 51.87,
+      "visible": true,
+      "order": 19
+    },
+    {
+      "id": "jp-poi-20",
+      "name": "San Antonio",
+      "category": "Gastronomía",
+      "x": 6.12,
+      "y": 54.3,
+      "visible": true,
+      "order": 20
+    },
+    {
+      "id": "jp-poi-21",
+      "name": "Paprika Restaurante",
+      "category": "Gastronomía",
+      "x": 29.41,
+      "y": 74.56,
+      "visible": true,
+      "order": 21
+    },
+    {
+      "id": "jp-poi-22",
+      "name": "4D",
+      "category": "Gastronomía",
+      "x": 29.18,
+      "y": 82.38,
+      "visible": true,
+      "order": 22
+    },
+    {
+      "id": "jp-poi-23",
+      "name": "La Baguette",
+      "category": "Gastronomía",
+      "x": 23.76,
+      "y": 78.74,
+      "visible": true,
+      "order": 23
+    },
+    {
+      "id": "jp-poi-24",
+      "name": "Il Pastificio Classic",
+      "category": "Gastronomía",
+      "x": 17.88,
+      "y": 75.99,
+      "visible": true,
+      "order": 24
+    },
+    {
+      "id": "jp-poi-25",
+      "name": "D’Sala Café",
+      "category": "Gastronomía",
+      "x": 12.12,
+      "y": 73.24,
+      "visible": true,
+      "order": 25
+    },
+    {
+      "id": "jp-poi-26",
+      "name": "Perroquet",
+      "category": "Gastronomía",
+      "x": 93.76,
+      "y": 79.74,
+      "visible": true,
+      "order": 26
+    },
+    {
+      "id": "jp-poi-27",
+      "name": "La Bonbonniere",
+      "category": "Gastronomía",
+      "x": 77.65,
+      "y": 12.56,
+      "visible": true,
+      "order": 27
+    },
+    {
+      "id": "jp-poi-28",
+      "name": "Shimaya Ramen",
+      "category": "Gastronomía",
+      "x": 46.71,
+      "y": 4.07,
+      "visible": true,
+      "order": 28
+    },
+    {
+      "id": "jp-poi-29",
+      "name": "Real Plaza Salaverry",
+      "category": "Tiendas",
+      "x": 54,
+      "y": 15.2,
+      "visible": true,
+      "order": 29
+    },
+    {
+      "id": "jp-poi-30",
+      "name": "Metro",
+      "category": "Tiendas",
+      "x": 10.24,
+      "y": 8.15,
+      "visible": true,
+      "order": 30
+    },
+    {
+      "id": "jp-poi-31",
+      "name": "Vivanda",
+      "category": "Tiendas",
+      "x": 10.24,
+      "y": 39.32,
+      "visible": true,
+      "order": 31
+    },
+    {
+      "id": "jp-poi-32",
+      "name": "Bivo Sano",
+      "category": "Tiendas",
+      "x": 16.35,
+      "y": 47.91,
+      "visible": true,
+      "order": 32
+    },
+    {
+      "id": "jp-poi-33",
+      "name": "Smart Fit",
+      "category": "Gimnasios",
+      "x": 15.76,
+      "y": 38.88,
+      "visible": true,
+      "order": 33
+    },
+    {
+      "id": "jp-poi-34",
+      "name": "Aarmy Gym",
+      "category": "Gimnasios",
+      "x": 38.47,
+      "y": 32.49,
+      "visible": true,
+      "order": 34
+    },
+    {
+      "id": "jp-poi-35",
+      "name": "Boost Studio",
+      "category": "Gimnasios",
+      "x": 12,
+      "y": 46.92,
+      "visible": true,
+      "order": 35
+    }
+  ]
+}

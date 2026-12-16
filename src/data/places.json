@@ -1,0 +1,261 @@
+{
+  "jp-poi-1": {
+    "lat": -12.093805,
+    "lng": -77.0531389,
+    "verified": true,
+    "source": "https://www.openstreetmap.org/way/421696051",
+    "district": "San Isidro",
+    "address": "Avenida Faustino Sánchez Carrión 268"
+  },
+  "jp-poi-2": {
+    "lat": -12.09192,
+    "lng": -77.05235,
+    "verified": false,
+    "source": "Plano JP2168, pág. 7 · https://www.uss.edu.pe/noticia/la-universidad-senor-de-sipan-inauguro-su-filial-en-lima-dando-los · https://campus.uss.edu.pe/SeussFile/FileInfSeuss/Manualesdeusuario/_10000000582024_12_15_26.pdf#page=17",
+    "district": "San Isidro",
+    "address": "Av. Gral. Felipe Salaverry 2525"
+  },
+  "jp-poi-3": {
+    "lat": -12.0912151,
+    "lng": -77.0518903,
+    "verified": true,
+    "source": "https://www.openstreetmap.org/way/436248578",
+    "district": "San Isidro"
+  },
+  "jp-poi-4": {
+    "lat": -12.0906634,
+    "lng": -77.0516888,
+    "verified": true,
+    "source": "https://www.openstreetmap.org/way/421697851",
+    "district": "San Isidro",
+    "address": "Avenida General Felipe Santiago Salaverry 2443"
+  },
+  "jp-poi-5": {
+    "lat": -12.0938945,
+    "lng": -77.0583895,
+    "verified": true,
+    "source": "https://www.openstreetmap.org/way/585676948",
+    "district": "Magdalena del Mar"
+  },
+  "jp-poi-6": {
+    "lat": -12.09055,
+    "lng": -77.05259,
+    "verified": false,
+    "source": "Plano JP2168, pág. 7 · https://www.realplaza.com/salaverry/tiendas",
+    "district": "Jesús María"
+  },
+  "jp-poi-7": {
+    "lat": -12.09025,
+    "lng": -77.05238,
+    "verified": false,
+    "source": "Plano JP2168, pág. 7 · https://www.realplaza.com/salaverry/tiendas",
+    "district": "Jesús María"
+  },
+  "jp-poi-8": {
+    "lat": -12.08999,
+    "lng": -77.05226,
+    "verified": false,
+    "source": "Plano JP2168, pág. 7 · https://www.realplaza.com/salaverry/tiendas",
+    "district": "Jesús María"
+  },
+  "jp-poi-9": {
+    "lat": -12.08977,
+    "lng": -77.05214,
+    "verified": false,
+    "source": "Plano JP2168, pág. 7 · https://www.realplaza.com/salaverry/tiendas",
+    "district": "Jesús María"
+  },
+  "jp-poi-10": {
+    "lat": -12.0877526,
+    "lng": -77.0541912,
+    "verified": true,
+    "source": "https://www.openstreetmap.org/node/4584743696",
+    "district": "Jesús María"
+  },
+  "jp-poi-11": {
+    "lat": -12.095204,
+    "lng": -77.048918,
+    "verified": true,
+    "source": "https://www.openstreetmap.org/way/129197965",
+    "district": "San Isidro"
+  },
+  "jp-poi-12": {
+    "lat": -12.08955,
+    "lng": -77.05634,
+    "verified": false,
+    "source": "Plano JP2168, pág. 7 · https://www.openstreetmap.org/way/723001504",
+    "district": "Jesús María"
+  },
+  "jp-poi-13": {
+    "lat": -12.0986229,
+    "lng": -77.0583713,
+    "verified": true,
+    "source": "https://www.openstreetmap.org/way/129197992",
+    "district": "San Isidro"
+  },
+  "jp-poi-14": {
+    "lat": -12.0983391,
+    "lng": -77.0517571,
+    "verified": true,
+    "source": "https://www.openstreetmap.org/way/129197997",
+    "district": "San Isidro",
+    "address": "Av. Aurelio Miró Quesada 1030"
+  },
+  "jp-poi-15": {
+    "lat": -12.0960248,
+    "lng": -77.0532969,
+    "verified": true,
+    "source": "https://www.openstreetmap.org/way/499205789",
+    "district": "San Isidro",
+    "address": "Calle Baltazar La Torre 339"
+  },
+  "jp-poi-16": {
+    "lat": -12.09579,
+    "lng": -77.05264,
+    "verified": false,
+    "source": "Plano JP2168, pág. 7 · https://www.viajaraperu.com/local/la-ptite-france-san-isidro/",
+    "district": "San Isidro",
+    "address": "Pasaje Atenas 195"
+  },
+  "jp-poi-17": {
+    "lat": -12.09602,
+    "lng": -77.05205,
+    "verified": false,
+    "source": "Plano JP2168, pág. 7 · https://zafira.pe/proyecto/nativa/",
+    "district": "San Isidro"
+  },
+  "jp-poi-18": {
+    "lat": -12.0934773,
+    "lng": -77.0575491,
+    "verified": true,
+    "source": "https://www.sofacafeperu.com/ubicaciones",
+    "district": "Magdalena del Mar",
+    "address": "De La Roca de Vergallo 318 · Paseo Fibra"
+  },
+  "jp-poi-19": {
+    "lat": -12.0941735,
+    "lng": -77.0574178,
+    "verified": true,
+    "source": "https://www.openstreetmap.org/node/6174772451",
+    "district": "Magdalena del Mar",
+    "address": "Calle Flora Tristan 310"
+  },
+  "jp-poi-20": {
+    "lat": -12.094868,
+    "lng": -77.0584799,
+    "verified": true,
+    "source": "https://www.openstreetmap.org/way/436938152",
+    "district": "San Isidro"
+  },
+  "jp-poi-21": {
+    "lat": -12.097335,
+    "lng": -77.055871,
+    "verified": true,
+    "source": "https://www.costadelsolperu.com/restaurantes/lima-city/ · https://www.openstreetmap.org/way/436468359",
+    "district": "Magdalena del Mar",
+    "address": "Av. Salaverry 3060"
+  },
+  "jp-poi-22": {
+    "lat": -12.0982713,
+    "lng": -77.0556428,
+    "verified": true,
+    "source": "https://www.openstreetmap.org/node/1423838112",
+    "district": "San Isidro"
+  },
+  "jp-poi-23": {
+    "lat": -12.0982578,
+    "lng": -77.0562587,
+    "verified": true,
+    "source": "https://www.openstreetmap.org/way/436409747",
+    "district": "San Isidro"
+  },
+  "jp-poi-24": {
+    "lat": -12.09706,
+    "lng": -77.05709,
+    "verified": false,
+    "source": "Plano JP2168, pág. 7 · https://www.waze.com/es/live-map/directions/pe/provincia-de-lima/san-isidro/il-pastificio-clasico?to=place.ChIJqSf1aa3JBZERybugL51wpWI",
+    "district": "San Isidro"
+  },
+  "jp-poi-25": {
+    "lat": -12.09691,
+    "lng": -77.05788,
+    "verified": false,
+    "source": "Plano JP2168, pág. 7 · posición del folleto",
+    "district": "San Isidro"
+  },
+  "jp-poi-26": {
+    "lat": -12.0979784,
+    "lng": -77.0484788,
+    "verified": true,
+    "source": "https://www.openstreetmap.org/node/3246793795",
+    "district": "San Isidro",
+    "address": "Calle Los Eucaliptos 590"
+  },
+  "jp-poi-27": {
+    "lat": -12.0900415,
+    "lng": -77.050367,
+    "verified": true,
+    "source": "https://www.openstreetmap.org/node/9525006517",
+    "district": "San Isidro"
+  },
+  "jp-poi-28": {
+    "lat": -12.08793,
+    "lng": -77.05394,
+    "verified": false,
+    "source": "Plano JP2168, pág. 7 · https://www.rappi.com.pe/restaurantes/1382-shimaya-ramen",
+    "district": "Jesús María"
+  },
+  "jp-poi-29": {
+    "lat": -12.0900211,
+    "lng": -77.0524924,
+    "verified": true,
+    "source": "https://www.openstreetmap.org/way/289666052",
+    "district": "Jesús María",
+    "address": "Avenida Felipe Salaverry 2370"
+  },
+  "jp-poi-30": {
+    "lat": -12.0891493,
+    "lng": -77.0580051,
+    "verified": true,
+    "source": "https://www.openstreetmap.org/way/129898310",
+    "district": "Jesús María",
+    "address": "Avenida Gregorio Escobedo 1050"
+  },
+  "jp-poi-31": {
+    "lat": -12.093163,
+    "lng": -77.0579115,
+    "verified": true,
+    "source": "https://www.openstreetmap.org/way/436313864",
+    "district": "Magdalena del Mar"
+  },
+  "jp-poi-32": {
+    "lat": -12.09401,
+    "lng": -77.05746,
+    "verified": false,
+    "source": "Plano JP2168, pág. 7 · https://www.cylex.com.pe/magdalena-del-mar/tienda%2Bde%2Bcomestibles.html",
+    "district": "Magdalena del Mar"
+  },
+  "jp-poi-33": {
+    "lat": -12.0934655288,
+    "lng": -77.0576708288,
+    "verified": true,
+    "source": "https://www.smartfit.com.pe/gimnasios/paseo-fibra-magdalena",
+    "district": "Magdalena del Mar"
+  },
+  "jp-poi-34": {
+    "lat": -12.0921595,
+    "lng": -77.0549269,
+    "verified": true,
+    "source": "https://aarmygym.com/sedes/magdalena/",
+    "district": "Magdalena del Mar",
+    "address": "Av. Faustino Sánchez Carrión 465"
+  },
+  "jp-poi-35": {
+    "lat": -12.094079,
+    "lng": -77.0574095,
+    "verified": true,
+    "source": "https://www.openstreetmap.org/node/12945225364",
+    "district": "Magdalena del Mar",
+    "address": "Avenida Javier Prado Oeste 2501"
+  }
+}

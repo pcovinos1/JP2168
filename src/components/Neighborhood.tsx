@@ -28,6 +28,12 @@ export function Neighborhood({ project }: { project: Project }) {
     return () => window.clearTimeout(timer);
   }, []);
 
+  const legend = useRef<HTMLUListElement>(null);
+  useEffect(() => {
+    const button = legend.current?.querySelector('button[aria-pressed="true"]');
+    button?.scrollIntoView({block:"nearest",inline:"nearest"});
+  }, [selectedId]);
+
   function changeScreen(next: number) {
     if (next === screen) return;
     if (document.activeElement instanceof HTMLElement && document.activeElement.closest(".jp-neighborhood")) {
@@ -118,31 +124,27 @@ export function Neighborhood({ project }: { project: Project }) {
                   ))}
                 </div>
               )}
-              {map && (
-                <ul className="jp-map-legend" aria-label="Lugares del mapa">
-                  <li>
-                    <button type="button" aria-pressed={selectedId === "project"}
-                      onClick={() => setSelectedId(selectedId === "project" ? null : "project")}>
-                      <span className="jp-map-legend-number" aria-hidden="true">2168</span>
-                      {project.address}
+              <ul ref={legend} className="jp-map-legend" aria-label="Lugares del mapa">
+                <li>
+                  <button type="button" aria-pressed={selectedId === "project"}
+                    onClick={() => setSelectedId(selectedId === "project" ? null : "project")}>
+                    <span className="jp-map-legend-number" aria-hidden="true">2168</span>
+                    {project.address}
+                  </button>
+                </li>
+                {points.map(point => (
+                  <li key={point.id}>
+                    <button type="button" aria-pressed={selectedId === point.id}
+                      onClick={() => setSelectedId(selectedId === point.id ? null : point.id)}>
+                      <span className="jp-map-legend-number">{point.icon || point.number || point.order}</span>
+                      {point.name}
                     </button>
                   </li>
-                  {points.map(point => (
-                    <li key={point.id}>
-                      <button type="button" aria-pressed={selectedId === point.id}
-                        onClick={() => setSelectedId(selectedId === point.id ? null : point.id)}>
-                        <span className="jp-map-legend-number">{point.order}</span>
-                        {point.name}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              )}
+                ))}
+              </ul>
             </div>
-            {map ? (
-              <NeighborhoodMap key={map.src} src={map.src} address={project.address} projectPosition={neighborhoodProjectPosition}
-                points={points} selectedId={selectedId} onSelect={setSelectedId} />
-            ) : <p className="jp-map-empty">Mapa no disponible.</p>}
+            {!isStory && <NeighborhoodMap project={project} filter={filter}
+              points={points} selectedId={selectedId} onSelect={setSelectedId} />}
           </article>
         </div>
       </div>

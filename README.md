@@ -5,12 +5,12 @@ El repositorio de trabajo es `pcovinos1/JP2168`; no se modifica el proyecto orig
 
 ## Estado del contenido
 
-La identidad técnica está aislada. Los renders, mapa, puntos de interés y textos comerciales siguen pendientes de validación y reemplazo.
+La identidad técnica está aislada. El mapa interactivo conserva los 35 lugares de JP2168. Quedan 12 ubicaciones aproximadas. Consulta el [inventario y guía de edición](docs/jp2168/mapa.md).
 El catálogo de planos corresponde a `v6-planos-jp.pdf` e incluye 15 tipologías y 7 planos generales.
 Las áreas y dimensiones mantienen el carácter referencial indicado en las fichas.
 Los planos se guardan en `public/content/plans/jp2168-v6/`.
 En instalaciones existentes, la migración actualiza las fichas e imágenes del catálogo anterior, incorpora el Flat 201 y el Dúplex 1402 y retira las láminas oficiales que ya no figuran en la V6. Conserva las imágenes personalizadas, las zonas y los demás datos locales.
-El distrito y la certificación del contenido inicial están pendientes de confirmación.
+El distrito es San Isidro. La certificación está pendiente de confirmación.
 
 ## Desarrollo y publicación
 
@@ -40,8 +40,7 @@ real deben verificarse en GitHub. URL prevista: https://pcovinos1.github.io/JP21
 - `public/sw.js`: caché exclusiva de JP2168, limitada a su ruta.
 - `scripts/generate-offline-manifest.mjs`: precache y revisión del worker por contenido del build.
 
-La navegación usa estado React, sin rutas profundas. El mapa usa una imagen local con puntos
-porcentuales y filtros. No requiere una API cartográfica. Las zonas de la planta deben
+La navegación usa estado React, sin rutas profundas. El mapa carga Leaflet y vectores locales de OpenStreetMap al abrirlo. El plano original se conserva como miniatura y respaldo. Las zonas de la planta deben
 configurarse sobre los planos definitivos de JP2168.
 
 ## Offline y actualizaciones
@@ -66,6 +65,7 @@ puede corregirla sin modificar aquel proyecto.
 
 ```sh
 npm run build:pages
+node scripts/check-neighborhood.mjs
 node scripts/check-plan-catalog.mjs
 node scripts/check-project-isolation.mjs
 ```

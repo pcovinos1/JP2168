@@ -62,6 +62,9 @@ async function optimizeProjectForJson(project: Project): Promise<Project> {
     return compressRasterDataUrl(src, maxDimension, 0.84).catch(() => src);
   };
 
+  for (const point of cloned.pointsOfInterest) {
+    if (point.photo) point.photo = await optimize(point.photo, 1400);
+  }
   cloned.logoSrc = cloned.logoSrc ? await optimize(cloned.logoSrc, 900) : cloned.logoSrc;
   cloned.floorPlan.imageSrc = await optimize(cloned.floorPlan.imageSrc, 2600);
   for (const gallery of cloned.galleries) {
@@ -134,6 +137,7 @@ function downloadBlob(blob: Blob, filename: string): void {
 
 function collectAssetSources(project: Project): string[] {
   const sources = new Set<string>();
+  project.pointsOfInterest.forEach(point => { if (point.photo) sources.add(point.photo); });
   sources.add(project.floorPlan.imageSrc);
   if (project.logoSrc) sources.add(project.logoSrc);
   if (project.home?.mediaSrc) sources.add(project.home.mediaSrc);
@@ -183,7 +187,7 @@ export async function importProjectZip(file: File): Promise<Project> {
   if (!parsed.id || !parsed.typologies || !parsed.floorPlan) {
     throw new Error(`El paquete no parece ser una actualización válida de ${PROJECT_NAME}.`);
   }
-  return parsed;
+  return migrateNeighborhood(parsed);
 }
 
 export function bumpVersion(project: Project, change: string): Project {

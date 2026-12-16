@@ -1,5 +1,6 @@
 import { Neighborhood } from "./components/Neighborhood";
-import { defaultNeighborhoodIntro, neighborhoodProjectPosition } from "./data/neighborhood";
+import { AdminLocation } from "./components/AdminLocation";
+import { defaultNeighborhoodIntro } from "./data/neighborhood";
 import { ArrowRight, ArrowUp, ArrowDown, Building2, Check, ChevronLeft, ChevronRight, Download, FileUp, Grid3X3, Lock, Plus, RotateCcw, Save, Search, Trash2, Upload } from "lucide-react";
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
@@ -18,7 +19,7 @@ const menuItems: Array<{ view: ViewKey; title: string; text: string }> = [
   { view: "about", title: "About us", text: "La visión y origen de Morada." },
   { view: "project", title: "El proyecto", text: "LEED, Miraflores y visión Morada." },
   { view: "architecture", title: "Arquitectura", text: "Nómena Arquitectura y fachada tridimensional." },
-  { view: "location", title: "Ubicación", text: "Mapa ilustrado con filtros offline." },
+  { view: "location", title: "Ubicación", text: "Mapa interactivo con filtros sin conexión." },
   { view: "amenities", title: "Áreas comunes", text: "Diez ambientes compartidos." },
   { view: "interiors", title: "Interiores", text: "Renders y propuesta de interiorismo." },
   { view: "departments", title: "Departamentos", text: "Tipologías, planta típica y planos." },
@@ -851,6 +852,9 @@ function AdminPage({ project: savedProject, updateProject: persistProject, reloa
             <AdminGalleries project={project} updateProject={updateProject} ids={["entorno"]} />
             <h2 className="section-title">Cerca de tu morada</h2>
             <AdminLocation project={project} updateProject={updateProject} />
+            <details><summary>Imagen original y miniatura de la galería</summary>
+              <AdminGalleries project={project} updateProject={updateProject} ids={["barrio"]} />
+            </details>
           </>}
           {tab === "amenities" && <><AdminEditorialContent project={project} updateProject={updateProject} sectionIds={["amenities"]} /><AdminGalleries project={project} updateProject={updateProject} ids={["areas"]} /></>}
           {tab === "interiors" && <><AdminEditorialContent project={project} updateProject={updateProject} sectionIds={["interiors"]} /><AdminGalleries project={project} updateProject={updateProject} ids={["interiores"]} /></>}
@@ -1511,137 +1515,6 @@ function AdminGalleries({ project, updateProject, ids }: { ids: string[]; projec
             </div>
           </section>
         ))}
-      </div>
-    </div>
-  );
-}
-
-function AdminLocation({ project, updateProject }: { project: Project; updateProject: (updater: (project: Project) => Project) => Promise<void> }) {
-  const [status, setStatus] = useState("");
-  const [selectedPoiId, setSelectedPoiId] = useState(project.pointsOfInterest[0]?.id ?? "");
-  const mapFrameRef = useRef<HTMLDivElement | null>(null);
-  const categories: Array<Project["pointsOfInterest"][number]["category"]> = ["Gastronomía", "Parques", "Educación", "Tiendas", "Entretenimiento", "Bancos", "Salud", "Gimnasios"];
-  const barrioGallery = project.galleries.find((gallery) => gallery.id === "barrio");
-  const mapImage = barrioGallery?.images[0];
-  const sortedPois = [...project.pointsOfInterest].sort((a, b) => a.order - b.order);
-  const selectedPoi = sortedPois.find((poi) => poi.id === selectedPoiId) ?? sortedPois[0];
-
-  const replaceMap = async (file: File) => {
-    if (!isAllowedAsset(file) || file.type === "application/pdf") {
-      setStatus("Usa PNG, JPG o SVG para el mapa.");
-      return;
-    }
-    const src = await fileToDataUrl(file);
-    await updateProject((current) => ({
-      ...current,
-      galleries: current.galleries.map((gallery) =>
-        gallery.id === "barrio"
-          ? { ...gallery, images: gallery.images.map((image, index) => (index === 0 ? { ...image, title: file.name, src, updatedAt: new Date().toISOString() } : image)) }
-          : gallery
-      )
-    }));
-    setStatus(`${file.name} · ${formatBytes(file.size)} · mapa actualizado`);
-  };
-
-  const updatePoi = (id: string, patch: Partial<Project["pointsOfInterest"][number]>) =>
-    updateProject((current) => ({
-      ...current,
-      pointsOfInterest: current.pointsOfInterest.map((poi) => (poi.id === id ? { ...poi, ...patch } : poi))
-    }));
-
-  const addPoi = () => {
-    const id = crypto.randomUUID();
-    setSelectedPoiId(id);
-    updateProject((current) => ({
-      ...current,
-      pointsOfInterest: [...current.pointsOfInterest, { id, name: "Nuevo punto", category: "Gastronomía", x: 50, y: 50, visible: true, order: current.pointsOfInterest.length + 1 }]
-    }));
-  };
-
-  const placeSelectedPoi = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (!selectedPoi) return;
-    const frame = mapFrameRef.current;
-    if (!frame) return;
-    const rect = frame.getBoundingClientRect();
-    const x = Math.min(100, Math.max(0, ((event.clientX - rect.left) / rect.width) * 100));
-    const y = Math.min(100, Math.max(0, ((event.clientY - rect.top) / rect.height) * 100));
-    void updatePoi(selectedPoi.id, { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)) });
-  };
-
-  return (
-    <div className="rounded border border-ink/10 bg-porcelain p-5">
-      <h2 className="section-title">Ubicación y mapa</h2>
-      {status ? <p className="mb-4 rounded bg-white p-3 text-sm text-ink/70">{status}</p> : null}
-      <div className="grid gap-5 lg:grid-cols-[520px_1fr]">
-        <div>
-          {mapImage ? (
-            <div className="admin-location-map mb-3">
-              <div ref={mapFrameRef} className="location-map-frame" onPointerDown={placeSelectedPoi}>
-                <img className="block h-auto w-full" src={mapImage.src} alt={mapImage.title} />
-                {sortedPois.map((poi) => (
-                  <button
-                    key={poi.id}
-                    className={`admin-poi-marker ${selectedPoi?.id === poi.id ? "is-active" : ""} ${poi.visible ? "" : "is-muted"}`}
-                    style={{ left: `${poi.x}%`, top: `${poi.y}%` }}
-                    onPointerDown={(event) => {
-                      event.stopPropagation();
-                      setSelectedPoiId(poi.id);
-                    }}
-                    type="button"
-                    aria-label={`Seleccionar ${poi.name}`}
-                  >
-                    <span>{poi.order}</span>
-                    <em>{poi.name}</em>
-                  </button>
-                ))}
-                <div className="jp-map-point jp-project-point" title={project.address}
-                  style={{ left: `${neighborhoodProjectPosition.x}%`, top: `${neighborhoodProjectPosition.y}%` }}
-                  onPointerDown={event => event.stopPropagation()}>
-                  <strong>2168</strong>
-                </div>
-              </div>
-            </div>
-          ) : null}
-          <p className="mb-3 rounded bg-white px-3 py-2 text-sm text-ink/70">
-            Punto seleccionado: <strong>{selectedPoi?.order}. {selectedPoi?.name}</strong>. Toca el mapa para moverlo.
-          </p>
-          <p className="mb-3 rounded bg-white px-3 py-2 text-sm text-ink/70">
-            Tamaño sugerido: {imageSizeRecommendation("barrio")}
-          </p>
-          <label className="secondary-touch w-full cursor-pointer justify-center">
-            <Upload className="size-4" /> Reemplazar mapa
-            <input className="hidden" type="file" accept="image/png,image/jpeg,image/svg+xml" onChange={(event) => {
-              const file = event.target.files?.[0];
-              if (file) void replaceMap(file);
-              event.currentTarget.value = "";
-            }} />
-          </label>
-          <button className="primary-touch mt-3 w-full" onClick={addPoi} type="button">
-            <Plus className="size-4" /> Agregar punto
-          </button>
-        </div>
-        <div className="space-y-2">
-          {sortedPois.map((poi) => (
-            <div key={poi.id} className={`admin-poi-row ${selectedPoi?.id === poi.id ? "is-active" : ""}`}>
-              <button className="admin-poi-select" onClick={() => setSelectedPoiId(poi.id)} type="button" aria-label={`Seleccionar ${poi.name}`}>
-                {poi.order}
-              </button>
-              <label className="text-xs">Nombre del lugar
-                <input className="field" value={poi.name} onFocus={() => setSelectedPoiId(poi.id)} onChange={(event) => updatePoi(poi.id, { name: event.target.value })} />
-              </label>
-              <label className="text-xs">Categoría
-                <select className="field" value={poi.category} onFocus={() => setSelectedPoiId(poi.id)} onChange={(event) => updatePoi(poi.id, { category: event.target.value as typeof poi.category })}>
-                  {categories.map((category) => <option key={category} value={category}>{category}</option>)}
-                </select>
-              </label>
-              <label className="text-xs">Descripción<textarea className="field" value={poi.description ?? ""} onChange={event => updatePoi(poi.id, { description: event.target.value })} /></label>
-              <label className="flex items-center gap-2 self-end pb-3 text-xs"><input type="checkbox" checked={poi.visible} onFocus={() => setSelectedPoiId(poi.id)} onChange={(event) => updatePoi(poi.id, { visible: event.target.checked })} /> Visible</label>
-              <button className="icon-button self-end" onClick={() => confirm("Eliminar punto?") && void updateProject((current) => ({ ...current, pointsOfInterest: current.pointsOfInterest.filter((item) => item.id !== poi.id) }))} type="button" aria-label="Eliminar punto">
-                <Trash2 className="size-4" />
-              </button>
-            </div>
-          ))}
-        </div>
       </div>
     </div>
   );
